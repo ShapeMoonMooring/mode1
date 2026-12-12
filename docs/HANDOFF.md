@@ -1626,3 +1626,7 @@ Sneak + Use in air cycles steady, pulse and wave on the held powered item. Its s
 ## 1.86.0: city living
 
 See README.md under Homes, hotels and markets for controls, prices, commands and world-generation limits. Village.init registers the new content before existing shop interactions. VillagePavingMixin appends a street-only processor; city lots are selected after the original skyline pass to preserve the rest of the layout. Run tools/gen_village.py, tools/gen_plaza.py and tools/gen_city.py when changing the buildings or their layout. The generated city uses the same templates as the village pools. Room state is saved in the lower door block, not a global claim system. Villager schedules are derived from UUIDs and restored when vanilla rebuilds a brain.
+
+## 1.87.0: dynamic character motion
+
+Use the same mod version on client and server. Scene partner and variation identifiers are temporary synced attachments, not save data. The animation layers use existing poses, with three breathing and gaze profiles; they do not replace interaction rules. Villager scale is shared by the placement and rendering code. Hand-holding uses a paired joint solver for the articulated rigs. Standard clothed player arms have a simpler swing because the vanilla model has no elbow joint. Face transitions use existing expression textures where available. InteractionMotionTest covers interrupted blends, deterministic variation and paired hand reach.

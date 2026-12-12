@@ -2,6 +2,8 @@ package dev.golfgti.client.render;
 
 import java.util.HashMap;
 import java.util.Map;
+import java.util.WeakHashMap;
+import dev.golfgti.village.InteractionMotion;
 
 import dev.golfgti.village.DancerEntity;
 import dev.golfgti.village.Intimacy;
@@ -26,6 +28,7 @@ import net.minecraft.util.math.MathHelper;
  */
 public class FaceLayer<T extends LivingEntity, M extends EntityModel<T>> extends FeatureRenderer<T, M> {
 	public static final int NONE = 0, SMILE = 1, OPEN = 2;
+	private final Map<T, InteractionMotion.Blend> expressions = new WeakHashMap<>();
 	private static final String[] MOUTHS = {null, "_smile", "_open"};
 	private static final Identifier ABSENT = Identifier.of("golfgti", "absent");
 	private static final Map<String, Identifier> SHEETS = new HashMap<>();
@@ -48,7 +51,7 @@ public class FaceLayer<T extends LivingEntity, M extends EntityModel<T>> extends
 	}
 
 	private static boolean shut(LivingEntity entity, float age, float tickDelta) {
-		if (entity.isSleeping() || entity.isDead() || entity.hurtTime > 0) {
+		if (Intimacy.pose(entity) == Intimacy.ASLEEP || entity.isSleeping() || entity.isDead() || entity.hurtTime > 0) {
 			return true;
 		}
 		if (Intimacy.pose(entity) != 0) {
@@ -61,7 +64,7 @@ public class FaceLayer<T extends LivingEntity, M extends EntityModel<T>> extends
 	}
 
 	private static int mouth(LivingEntity entity, float age, float tickDelta) {
-		if (entity.isDead()) {
+		if (entity.isDead() || Intimacy.pose(entity) == Intimacy.ASLEEP) {
 			return NONE;
 		}
 		if (entity.hurtTime > 0) {
@@ -73,8 +76,9 @@ public class FaceLayer<T extends LivingEntity, M extends EntityModel<T>> extends
 			if (moment.shudder() > 0.05f) {
 				return OPEN;
 			}
-			float breath = (age + Math.floorMod(entity.getId() * 13, 40)) % 40f / 40f;
-			return breath < 0.15f + 0.55f * MathHelper.clamp(moment.tension(), 0f, 1f) ? OPEN : NONE;
+			InteractionMotion.Sample motion = LovePose.sample(entity, age);
+			if (motion.breath() > 0.85f - 1.2f * moment.tension()) return OPEN;
+			return motion.smile() > 0.45f && Intimacy.pose(entity) <= Intimacy.HAND_LEFT ? SMILE : NONE;
 		}
 		if (entity instanceof PatronEntity patron) {
 			float t = PatronModel.reacting(patron, age);
@@ -114,22 +118,22 @@ public class FaceLayer<T extends LivingEntity, M extends EntityModel<T>> extends
 		}
 		boolean shut = shut(entity, age, tickDelta);
 		int mouth = mouth(entity, age, tickDelta);
-		if (!shut && mouth == NONE) {
+		if (!shut && mouth == NONE && !expressions.containsKey(entity)) return;
+		float[] target = {shut ? 1f : 0f, mouth == SMILE ? 1f : 0f, mouth == OPEN ? 1f : 0f};
+		float[] weights = expressions.computeIfAbsent(entity, key -> new InteractionMotion.Blend())
+				.apply(mouth + (shut ? 4 : 0), target, age, shut ? 1.2f : 2.5f);
+		if (mouth == NONE && !shut && weights[0] + weights[1] + weights[2] == 0f) {
+			expressions.remove(entity);
 			return;
 		}
 		Identifier skin = getTexture(entity);
 		int overlay = LivingEntityRenderer.getOverlay(entity, 0f);
-		if (shut) {
-			draw(sheet(skin, "_lids"), matrices, vertexConsumers, light, overlay);
-		}
-		if (mouth != NONE) {
-			draw(sheet(skin, MOUTHS[mouth]), matrices, vertexConsumers, light, overlay);
-		}
-	}
-
-	private void draw(Identifier sheet, MatrixStack matrices, VertexConsumerProvider vertexConsumers, int light, int overlay) {
-		if (sheet != null) {
-			getContextModel().render(matrices, vertexConsumers.getBuffer(RenderLayer.getEntityCutoutNoCull(sheet)), light, overlay);
+		for (int i = 0; i < weights.length; i++) {
+			if (weights[i] <= 0f) continue;
+			Identifier sheet = sheet(skin, i == 0 ? "_lids" : MOUTHS[i]);
+			if (sheet == null) continue;
+			int tint = Math.round(weights[i] * 255f) << 24 | 0xffffff;
+			getContextModel().render(matrices, vertexConsumers.getBuffer(RenderLayer.getEntityTranslucent(sheet)), light, overlay, tint);
 		}
 	}
 }

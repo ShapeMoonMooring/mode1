@@ -405,7 +405,7 @@ public class CitizenModel extends BipedEntityModel<VillagerEntity> {
 		Body figure = Body.of(villager);
 		if (pose != 0) {
 			// LovePose has it
-			float[] rig = LovePose.rig(villager, FolkPose.scale(look.female(), look.elder()), age);
+			float[] rig = LovePose.rig(villager, LovePose.scaleOf(villager), age);
 			put(rig);
 			show(look, grown, bare, Intimacy.sexTurn(villager), parted(rig), Size.of(villager), figure);
 			if (Body.nude(grown, bare)) {

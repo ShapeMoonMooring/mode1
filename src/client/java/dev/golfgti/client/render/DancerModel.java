@@ -12,6 +12,7 @@ import java.util.Arrays;
 import java.util.Map;
 import java.util.WeakHashMap;
 import dev.golfgti.village.Body;
+import dev.golfgti.village.InteractionMotion;
 import net.minecraft.client.model.Dilation;
 import net.minecraft.client.model.ModelData;
 import net.minecraft.client.model.ModelPart;
@@ -90,6 +91,7 @@ public class DancerModel extends SinglePartEntityModel<DancerEntity> {
 	private final ModelPart[][] hair;
 	/** Those that hang, and so stay upright whatever the head does. */
 	private final ModelPart[] hanging;
+	private final Map<DancerEntity, InteractionMotion.Blend> blends = new WeakHashMap<>();
 	private final float[] pose = new float[JOINTS];
 	private final float[] next = new float[JOINTS];
 	/** How far forward all that carries her head leans in the pose last applied. */
@@ -361,7 +363,14 @@ public class DancerModel extends SinglePartEntityModel<DancerEntity> {
 				p[R_ELBOW] = -0.05f;
 				p[L_ELBOW] = -0.05f;
 			}
-			apply(p, age, dancer.look());
+			InteractionMotion.Sample motion = LovePose.sample(dancer, age);
+			p[CHEST_P] += motion.breath() * 0.016f;
+			p[HEAD_R] += motion.tilt();
+			if (love != dev.golfgti.village.Intimacy.ASLEEP) {
+				float yaw = LovePose.gaze(dancer, LovePose.partner(dancer), p[HEAD_Y]);
+				p[HEAD_Y] = MathHelper.lerp(0.55f - motion.glance() * 0.35f, p[HEAD_Y], yaw);
+			}
+			apply(blends.computeIfAbsent(dancer, key -> new InteractionMotion.Blend()).apply(love | cuffed << 8, p, age, 14f), age, dancer.look());
 			bounce(dancer, age);
 			return;
 		}
@@ -381,7 +390,8 @@ public class DancerModel extends SinglePartEntityModel<DancerEntity> {
 			p[R_ARM_P] = MathHelper.lerp(punch, p[R_ARM_P], -1.55f);
 			p[R_ELBOW] = MathHelper.lerp(punch, p[R_ELBOW], -0.2f);
 		}
-		apply(p, age, dancer.look());
+		InteractionMotion.Blend blend = blends.get(dancer);
+		apply(blend == null ? p : blend.apply(0, p, age, 14f), age, dancer.look());
 		bounce(dancer, age);
 	}
 

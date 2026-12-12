@@ -57,10 +57,8 @@ public class CitizenRenderer extends MobEntityRenderer<VillagerEntity, CitizenMo
 		CitizenModel.Look look = CitizenModel.look(villager);
 		// The model halves a child itself
 		float size = 0.9375f * (look.elder() ? 0.95f : look.female() ? 0.97f : 1f);
-		// Height is a matter of the picture only (the hitbox is the villager's), and left alone in a scene, whose poses are fitted to one height
-		if (!villager.isBaby() && dev.golfgti.village.Intimacy.pose(villager) == 0 && villager.getAttachedOrElse(dev.golfgti.village.Direct.POSTURE, 0) == 0
-				&& dev.golfgti.village.Body.rounded(dev.golfgti.village.Person.female(villager))) {
-			size *= dev.golfgti.village.Body.of(villager).height();
+		if (!villager.isBaby() && (dev.golfgti.village.Intimacy.pose(villager) != 0 || villager.getAttachedOrElse(dev.golfgti.village.Direct.POSTURE, 0) == 0)) {
+			size = LovePose.scaleOf(villager);
 		}
 		matrices.scale(size, size, size);
 	}

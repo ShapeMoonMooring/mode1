@@ -1,5 +1,8 @@
 package dev.golfgti.client.render;
 
+import dev.golfgti.village.Body;
+import dev.golfgti.village.BodyChoice;
+import dev.golfgti.village.InteractionMotion;
 import dev.golfgti.village.FolkPose;
 import dev.golfgti.village.FolkRig;
 import dev.golfgti.village.FolkActs;
@@ -16,7 +19,6 @@ import net.minecraft.client.render.entity.model.EntityModel;
 import net.minecraft.client.util.math.MatrixStack;
 import net.minecraft.entity.Entity;
 import net.minecraft.entity.LivingEntity;
-import net.minecraft.entity.passive.VillagerEntity;
 import net.minecraft.entity.player.PlayerEntity;
 import net.minecraft.util.math.MathHelper;
 import net.minecraft.util.math.RotationAxis;
@@ -36,19 +38,8 @@ public final class LovePose {
 	/** How far a player in her clothes leans to a kiss, in degrees, to meet a mouth of the jointed figures, and the turn of the arm of one holding a hand. */
 	private static final float KISS_LEAN = 4.3f, HAND_ROLL = 0.14f;
 
-	/** The pose an entity was in and the one it is in, and the time it came into this one. */
-	private static final class Held {
-		int pose;
-		int was;
-		int tied;
-		int gear;
-		float changed = -1000f;
-		float[] previous;
-		float[] last;
-		float since = -1000f;
-	}
-
-	private static final Map<Entity, Held> HELD = new WeakHashMap<>();
+	private static final Map<Entity, InteractionMotion.Blend> CLOTHED = new WeakHashMap<>();
+	private static final Map<Entity, InteractionMotion.Blend> HELD = new WeakHashMap<>();
 
 	private LovePose() {
 	}
@@ -83,10 +74,6 @@ public final class LovePose {
 		return new Moment(time, Pace.stroke(time, tau, rise), self ? Pace.tension(tau, rise) : 0f, self ? Pace.shudder(tau, rise) : 0f);
 	}
 
-	private static float ease(float t) {
-		return t * t * (3f - 2f * t);
-	}
-
 	/** Whether this one is drawn on joints: a villager, or a player whose body is one's. */
 	private static boolean jointed(LivingEntity entity, EntityModel<?> model) {
 		return model instanceof CitizenModel || entity instanceof PlayerEntity && Intimacy.undressed(entity);
@@ -94,11 +81,29 @@ public final class LovePose {
 
 	/** How big a body is drawn: a player as a man, a villager as CitizenRenderer has it. */
 	public static float scaleOf(LivingEntity entity) {
-		if (entity instanceof VillagerEntity villager) {
-			CitizenModel.Look look = CitizenModel.look(villager);
-			return FolkPose.scale(look.female(), look.elder());
-		}
-		return FolkPose.MAN;
+		return Intimacy.size(entity);
+	}
+
+	static LivingEntity partner(LivingEntity entity) {
+		int id = entity.getAttachedOrElse(Intimacy.PARTNER, -1);
+		if (id == -1 || entity.isBaby()) return null;
+		Entity other = entity.getWorld().getEntityById(id);
+		return other instanceof LivingEntity actor && !actor.isBaby() && actor.isAlive()
+				&& actor.getAttachedOrElse(Intimacy.PARTNER, -1) == entity.getId() ? actor : null;
+	}
+
+	static InteractionMotion.Sample sample(LivingEntity entity, float age) {
+		return InteractionMotion.sample(entity.getUuid().hashCode() ^ entity.getAttachedOrElse(Intimacy.STYLE, 0), Intimacy.pose(entity), age);
+	}
+
+	static float gaze(LivingEntity entity, LivingEntity partner, float fallback) {
+		if (partner == null) return fallback;
+		double x = partner.getX() - entity.getX(), z = partner.getZ() - entity.getZ();
+		if (x * x + z * z < 0.01) return fallback;
+		float heading = Intimacy.heading(entity);
+		if (Float.isNaN(heading)) heading = entity.bodyYaw;
+		float angle = MathHelper.wrapDegrees((float) Math.toDegrees(Math.atan2(-x, z)) - heading);
+		return Math.abs(angle) > 110f ? fallback : MathHelper.clamp(angle, -42f, 42f) * MathHelper.RADIANS_PER_DEGREE;
 	}
 
 	/**
@@ -107,22 +112,18 @@ public final class LovePose {
 	 */
 	public static float[] rig(LivingEntity entity, float scale, float animationProgress) {
 		Moment moment = moment(entity, animationProgress - MathHelper.floor(animationProgress));
-		float time = moment.time();
-		Held held = HELD.computeIfAbsent(entity, key -> new Held());
+		float age = entity.age + (animationProgress - MathHelper.floor(animationProgress));
 		int pose = Intimacy.pose(entity);
-		if (held.pose != pose) {
-			held.was = held.pose;
-			held.pose = pose;
-			held.since = time;
-		}
 		float[] to = FolkActs.tensed(FolkPose.rig(pose, moment.beat(), scale), pose, moment.tension(), moment.shudder());
 		int tied = entity.getAttachedOrElse(Intimacy.TIED, 0);
 		int gear = entity.getAttachedOrElse(Kink.GEAR, 0);
-		if (held.tied != tied || held.gear != gear) {
-			held.previous = held.last;
-			held.changed = time;
-			held.tied = tied;
-			held.gear = gear;
+		LivingEntity other = partner(entity);
+		float peer = other == null ? scale : scaleOf(other);
+		float width = entity instanceof PlayerEntity player ? BodyChoice.body(player, Intimacy.man(player)).trunk() : Body.of(entity).trunk();
+		float yaw = gaze(entity, other, to[FolkRig.HEAD_Y]);
+		InteractionMotion.animate(to, pose, sample(entity, age), width, yaw, (scale - peer) * 1.6f, tied == 0);
+		if (tied == 0 && (pose == Intimacy.HAND_RIGHT || pose == Intimacy.HAND_LEFT)) {
+			InteractionMotion.joinHands(to, pose - Intimacy.HAND_RIGHT, scale, peer, moment.beat());
 		}
 		if (tied >= 2 && !Intimacy.lying(pose)) {
 			// On the cross the arms are out and up in an X; in the stocks they are held forward
@@ -149,26 +150,17 @@ public final class LovePose {
 				to[FolkRig.arm(side, FolkRig.ROLL)] = (side == 0 ? 1f : -1f) * 0.15f;
 			}
 		}
-		float amount = time < held.since ? 1f : ease(MathHelper.clamp((time - held.since) / BLEND, 0f, 1f));
-		if (amount < 1f) {
-			to = FolkRig.blend(held.was == 0 ? FolkRig.stand() : FolkPose.rig(held.was, moment.beat(), scale), to, amount);
-		}
-		// A changed accessory can move the arms even when the pose id stays the same.
-		float elapsed = time - held.changed;
-		if (held.previous != null && elapsed >= 0f && elapsed < 10f) {
-			float progress = elapsed / 10f;
-			to = FolkRig.blend(held.previous, to, ease(progress));
-			to[FolkRig.HEAD_P] += 0.09f * MathHelper.sin(progress * MathHelper.PI);
-		} else {
-			held.previous = null;
-		}
-		held.last = to;
-		return to;
+		int state = pose | tied << 8 | gear << 12;
+		return HELD.computeIfAbsent(entity, key -> new InteractionMotion.Blend()).apply(state, to, age, BLEND);
 	}
 
 	/** Called with the creature's own turn already applied. */
 	public static void transform(LivingEntity entity, EntityModel<?> model, MatrixStack matrices, float bodyYaw, float tickDelta) {
 		int pose = Intimacy.pose(entity);
+		if (pose == 0) {
+			HELD.remove(entity);
+			CLOTHED.remove(entity);
+		}
 		if (pose == 0 || !(model instanceof BipedEntityModel<?>)) {
 			return;
 		}
@@ -259,6 +251,24 @@ public final class LovePose {
 			default -> {
 			}
 		}
+		LivingEntity other = partner(entity);
+		InteractionMotion.Sample motion = sample(entity, animationProgress);
+		if (pose != Intimacy.ASLEEP) {
+			model.head.yaw = MathHelper.lerp(0.55f - motion.glance() * 0.35f, model.head.yaw, gaze(entity, other, model.head.yaw));
+			if (other != null) model.head.pitch += (scaleOf(entity) - scaleOf(other)) * 1.3f;
+		}
+		model.head.roll += motion.tilt();
+		model.head.pitch -= motion.breath() * 0.014f;
+		if (pose == Intimacy.HAND_LEFT || pose == Intimacy.HAND_RIGHT) {
+			var arm = pose == Intimacy.HAND_RIGHT ? model.rightArm : model.leftArm;
+			arm.pitch -= beat * 0.055f;
+		}
+		float[] target = {model.head.pitch, model.head.yaw, model.head.roll, model.rightArm.pitch, model.rightArm.yaw,
+				model.rightArm.roll, model.leftArm.pitch, model.leftArm.yaw, model.leftArm.roll};
+		float[] blended = CLOTHED.computeIfAbsent(entity, key -> new InteractionMotion.Blend()).apply(pose, target, animationProgress, BLEND);
+		model.head.setAngles(blended[0], blended[1], blended[2]);
+		model.rightArm.setAngles(blended[3], blended[4], blended[5]);
+		model.leftArm.setAngles(blended[6], blended[7], blended[8]);
 		model.hat.copyTransform(model.head);
 	}
 

@@ -44,6 +44,10 @@ import net.minecraft.util.math.Vec3d;
  * Only ever between adults: whoever starts a scene sees to that.
  */
 public final class Intimacy {
+	public static final AttachmentType<Integer> STYLE = AttachmentRegistry.<Integer>builder()
+			.syncWith(PacketCodecs.VAR_INT, AttachmentSyncPredicate.all()).buildAndRegister(GolfGti.id("scene_style"));
+	public static final AttachmentType<Integer> PARTNER = AttachmentRegistry.<Integer>builder()
+			.syncWith(PacketCodecs.VAR_INT, AttachmentSyncPredicate.all()).buildAndRegister(GolfGti.id("scene_partner"));
 	/** The pose an entity is held in, 0 for none, and what goes with it, as {@link PoseBits} has it. */
 	public static final AttachmentType<Integer> POSE = AttachmentRegistry.<Integer>builder()
 			.syncWith(PacketCodecs.VAR_INT, AttachmentSyncPredicate.all()).buildAndRegister(GolfGti.id("love_pose"));
@@ -126,8 +130,13 @@ public final class Intimacy {
 	}
 
 	/** The size a body is drawn at: how far it kneels from one and the like are reckoned by it. */
-	private static float size(LivingEntity body) {
-		return body instanceof VillagerEntity ? FolkPose.scale(Person.female(body), Person.elder(body)) : FolkPose.MAN;
+	public static float size(LivingEntity body) {
+		if (!(body instanceof VillagerEntity villager)) return FolkPose.MAN;
+		boolean female = Person.female(villager);
+		float base = FolkPose.scale(female, Person.elder(villager));
+		if (villager.isBaby() || !Body.rounded(female)) return base;
+		// Quantize the solver input to keep the shared pose cache bounded.
+		return Math.round(base * Body.of(villager).height() * 64f) / 64f;
 	}
 
 	/** She kneels to him, as far off as her mouth reaches: a dancer, who is the taller, sits back on her heels. */
@@ -1491,8 +1500,13 @@ for (LivingEntity each : List.of(his, hers)) {
 			}
 			LivingEntity one = first(scene);
 			LivingEntity other = second(scene);
+			int style = Math.floorMod(one.getWorld().getTime(), 997);
+			one.setAttached(STYLE, style);
 			pose(one, stage.his(), scene.rooted, stage.place() == Place.UNDER ? scene.yaw + 180f : scene.yaw, pick, !male(other));
 			if (!scene.solo) {
+				other.setAttached(STYLE, style);
+				one.setAttached(PARTNER, other.getId());
+				other.setAttached(PARTNER, one.getId());
 				pose(other, stage.hers(), scene.rooted, turned ? scene.yaw + 180f : scene.yaw, pick, !male(one));
 			}
 			// Each act has its own end to build to
@@ -1628,6 +1642,10 @@ for (LivingEntity each : List.of(his, hers)) {
 		SCENES.remove(scene);
 		BUSY.remove(scene.his);
 		BUSY.remove(scene.hers);
+		scene.his.removeAttached(STYLE);
+		scene.hers.removeAttached(STYLE);
+		scene.his.removeAttached(PARTNER);
+		scene.hers.removeAttached(PARTNER);
 		scene.his.removeAttached(POSE);
 		scene.his.removeAttached(CLIMAX);
 		scene.hers.removeAttached(CLIMAX);
