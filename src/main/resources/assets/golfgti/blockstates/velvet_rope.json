@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "golfgti:block/velvet_rope"
+    },
+    "facing=east": {
+      "model": "golfgti:block/velvet_rope",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "golfgti:block/velvet_rope",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "golfgti:block/velvet_rope",
+      "y": 270
+    }
+  }
+}

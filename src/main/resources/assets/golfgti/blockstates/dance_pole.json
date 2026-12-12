@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "golfgti:block/dance_pole"
+    },
+    "facing=east": {
+      "model": "golfgti:block/dance_pole",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "golfgti:block/dance_pole",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "golfgti:block/dance_pole",
+      "y": 270
+    }
+  }
+}

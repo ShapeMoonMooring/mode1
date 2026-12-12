@@ -1,0 +1,21 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "misc",
+ "pattern": [
+  "LL",
+  "LC",
+  "L "
+ ],
+ "key": {
+  "L": {
+   "item": "minecraft:leather"
+  },
+  "C": {
+   "item": "minecraft:chain"
+  }
+ },
+ "result": {
+  "id": "golfgti:leash",
+  "count": 1
+ }
+}

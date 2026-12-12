@@ -1,0 +1,139 @@
+{
+ "parent": "minecraft:block/block",
+ "textures": {
+  "particle": "#main",
+  "main": "golfgti:block/curtain",
+  "brass": "golfgti:block/city_brass",
+  "wood": "golfgti:block/city_walnut"
+ },
+ "elements": [
+  {
+   "from": [
+    0,
+    0,
+    7
+   ],
+   "to": [
+    3,
+    16,
+    9
+   ],
+   "faces": {
+    "north": {
+     "texture": "#main"
+    },
+    "south": {
+     "texture": "#main"
+    },
+    "west": {
+     "texture": "#main"
+    },
+    "east": {
+     "texture": "#main"
+    },
+    "up": {
+     "texture": "#main"
+    },
+    "down": {
+     "texture": "#main"
+    }
+   }
+  },
+  {
+   "from": [
+    1,
+    0,
+    6.75
+   ],
+   "to": [
+    2,
+    16,
+    9.25
+   ],
+   "faces": {
+    "north": {
+     "texture": "#main"
+    },
+    "south": {
+     "texture": "#main"
+    },
+    "west": {
+     "texture": "#main"
+    },
+    "east": {
+     "texture": "#main"
+    },
+    "up": {
+     "texture": "#main"
+    },
+    "down": {
+     "texture": "#main"
+    }
+   }
+  },
+  {
+   "from": [
+    13,
+    0,
+    7
+   ],
+   "to": [
+    16,
+    16,
+    9
+   ],
+   "faces": {
+    "north": {
+     "texture": "#main"
+    },
+    "south": {
+     "texture": "#main"
+    },
+    "west": {
+     "texture": "#main"
+    },
+    "east": {
+     "texture": "#main"
+    },
+    "up": {
+     "texture": "#main"
+    },
+    "down": {
+     "texture": "#main"
+    }
+   }
+  },
+  {
+   "from": [
+    14,
+    0,
+    6.75
+   ],
+   "to": [
+    15,
+    16,
+    9.25
+   ],
+   "faces": {
+    "north": {
+     "texture": "#main"
+    },
+    "south": {
+     "texture": "#main"
+    },
+    "west": {
+     "texture": "#main"
+    },
+    "east": {
+     "texture": "#main"
+    },
+    "up": {
+     "texture": "#main"
+    },
+    "down": {
+     "texture": "#main"
+    }
+   }
+  }
+ ]
+}

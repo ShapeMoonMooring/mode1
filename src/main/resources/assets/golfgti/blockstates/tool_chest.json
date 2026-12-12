@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "golfgti:block/tool_chest"
+    },
+    "facing=east": {
+      "model": "golfgti:block/tool_chest",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "golfgti:block/tool_chest",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "golfgti:block/tool_chest",
+      "y": 270
+    }
+  }
+}

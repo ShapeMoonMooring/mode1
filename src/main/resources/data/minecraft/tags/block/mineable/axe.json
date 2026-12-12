@@ -1,0 +1,10 @@
+{
+  "replace": false,
+  "values": [
+    "golfgti:dealer_desk",
+    "golfgti:teller_window",
+    "golfgti:city_chair",
+    "golfgti:hotel_door",
+    "golfgti:apartment_door"
+  ]
+}

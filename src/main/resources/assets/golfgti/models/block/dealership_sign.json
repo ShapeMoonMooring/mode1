@@ -1,0 +1,78 @@
+{
+  "parent": "minecraft:block/block",
+  "textures": {
+    "all": "golfgti:block/dealership_sign",
+    "particle": "golfgti:block/dealership_sign"
+  },
+  "elements": [
+    {
+      "from": [
+        -16,
+        3,
+        13
+      ],
+      "to": [
+        32,
+        13,
+        16
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            0,
+            0,
+            12,
+            2.5
+          ],
+          "texture": "#all"
+        },
+        "south": {
+          "uv": [
+            0,
+            3,
+            12,
+            4.25
+          ],
+          "texture": "#all"
+        },
+        "east": {
+          "uv": [
+            0,
+            3,
+            0.75,
+            4.25
+          ],
+          "texture": "#all"
+        },
+        "west": {
+          "uv": [
+            0,
+            3,
+            0.75,
+            4.25
+          ],
+          "texture": "#all"
+        },
+        "up": {
+          "uv": [
+            0,
+            3,
+            12,
+            3.75
+          ],
+          "texture": "#all"
+        },
+        "down": {
+          "uv": [
+            0,
+            3,
+            12,
+            3.75
+          ],
+          "texture": "#all"
+        }
+      },
+      "shade": false
+    }
+  ]
+}

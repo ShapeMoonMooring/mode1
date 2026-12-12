@@ -1,0 +1,22 @@
+{
+  "variants": {
+    "": [
+      {
+        "model": "golfgti:block/urine_puddle",
+        "y": 0
+      },
+      {
+        "model": "golfgti:block/urine_puddle",
+        "y": 90
+      },
+      {
+        "model": "golfgti:block/urine_puddle",
+        "y": 180
+      },
+      {
+        "model": "golfgti:block/urine_puddle",
+        "y": 270
+      }
+    ]
+  }
+}

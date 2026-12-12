@@ -1,0 +1,24 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "misc",
+ "pattern": [
+  "D",
+  "C",
+  "G"
+ ],
+ "key": {
+  "D": {
+   "item": "minecraft:red_dye"
+  },
+  "C": {
+   "item": "minecraft:candle"
+  },
+  "G": {
+   "item": "minecraft:gold_nugget"
+  }
+ },
+ "result": {
+  "id": "golfgti:wax_candle",
+  "count": 1
+ }
+}

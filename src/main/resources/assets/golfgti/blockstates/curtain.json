@@ -1,0 +1,36 @@
+{
+ "variants": {
+  "facing=north,open=false": {
+   "model": "golfgti:block/curtain",
+   "y": 0
+  },
+  "facing=north,open=true": {
+   "model": "golfgti:block/curtain_open",
+   "y": 0
+  },
+  "facing=east,open=false": {
+   "model": "golfgti:block/curtain",
+   "y": 90
+  },
+  "facing=east,open=true": {
+   "model": "golfgti:block/curtain_open",
+   "y": 90
+  },
+  "facing=south,open=false": {
+   "model": "golfgti:block/curtain",
+   "y": 180
+  },
+  "facing=south,open=true": {
+   "model": "golfgti:block/curtain_open",
+   "y": 180
+  },
+  "facing=west,open=false": {
+   "model": "golfgti:block/curtain",
+   "y": 270
+  },
+  "facing=west,open=true": {
+   "model": "golfgti:block/curtain_open",
+   "y": 270
+  }
+ }
+}

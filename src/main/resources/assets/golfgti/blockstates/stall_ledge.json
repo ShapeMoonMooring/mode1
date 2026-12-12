@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "golfgti:block/stall_ledge"
+    },
+    "facing=east": {
+      "model": "golfgti:block/stall_ledge",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "golfgti:block/stall_ledge",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "golfgti:block/stall_ledge",
+      "y": 270
+    }
+  }
+}

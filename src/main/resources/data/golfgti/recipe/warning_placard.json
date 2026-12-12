@@ -1,0 +1,19 @@
+{
+ "type": "minecraft:crafting_shapeless",
+ "category": "misc",
+ "ingredients": [
+  {
+   "item": "minecraft:oak_planks"
+  },
+  {
+   "item": "minecraft:string"
+  },
+  {
+   "item": "minecraft:red_dye"
+  }
+ ],
+ "result": {
+  "id": "golfgti:warning_placard",
+  "count": 2
+ }
+}

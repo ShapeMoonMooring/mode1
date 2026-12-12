@@ -1,0 +1,6 @@
+{
+ "parent": "golfgti:block/dimmer_lamp_3",
+ "textures": {
+  "main": "golfgti:block/dimmer_lamp_1"
+ }
+}

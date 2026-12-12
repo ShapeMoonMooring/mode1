@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "golfgti:block/unicorn_sign"
+    },
+    "facing=east": {
+      "model": "golfgti:block/unicorn_sign",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "golfgti:block/unicorn_sign",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "golfgti:block/unicorn_sign",
+      "y": 270
+    }
+  }
+}

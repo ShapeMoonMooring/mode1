@@ -1,0 +1,33 @@
+{
+  "schemaVersion": 1,
+  "id": "golfgti",
+  "version": "${version}",
+  "name": "Asphalt & Blood",
+  "description": "Cars driven as the real ones are, and violence that leaves its marks. A fully drivable Volkswagen Golf Mk2 GTI and a fleet beside it, from a Mercedes-Benz 190 E to a KrAZ-256B and a Caterpillar D7G, with gearboxes, fuel, wear, tuning, crash damage, race tracks and rally stages; and a machete, a fire axe, a sledgehammer, brass knuckles, a pump-action shotgun and a revolver, with wounds that last, limbs that are lost and blood that stays where it fell.",
+  "authors": ["Hoplite"],
+  "license": "MIT",
+  "contact": {
+    "homepage": "https://github.com/ShapeMoonMooring/mode1",
+    "sources": "https://github.com/ShapeMoonMooring/mode1",
+    "issues": "https://github.com/ShapeMoonMooring/mode1/issues"
+  },
+  "icon": "assets/golfgti/icon.png",
+  "environment": "*",
+  "entrypoints": {
+    "main": ["dev.golfgti.GolfGti"],
+    "client": ["dev.golfgti.client.GolfGtiClient"]
+  },
+  "mixins": [
+    "golfgti.mixins.json",
+    {
+      "config": "golfgti.client.mixins.json",
+      "environment": "client"
+    }
+  ],
+  "depends": {
+    "fabricloader": ">=0.16.0",
+    "minecraft": "~1.21.1",
+    "java": ">=21",
+    "fabric-api": ">=0.116.7"
+  }
+}
