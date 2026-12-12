@@ -1,0 +1,19 @@
+{
+ "variants": {
+  "facing=north": {
+   "model": "golfgti:block/st_andrews_cross",
+   "y": 180
+  },
+  "facing=east": {
+   "model": "golfgti:block/st_andrews_cross",
+   "y": 270
+  },
+  "facing=south": {
+   "model": "golfgti:block/st_andrews_cross"
+  },
+  "facing=west": {
+   "model": "golfgti:block/st_andrews_cross",
+   "y": 90
+  }
+ }
+}

@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "golfgti:block/stage_curtain"
+    },
+    "facing=east": {
+      "model": "golfgti:block/stage_curtain",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "golfgti:block/stage_curtain",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "golfgti:block/stage_curtain",
+      "y": 270
+    }
+  }
+}

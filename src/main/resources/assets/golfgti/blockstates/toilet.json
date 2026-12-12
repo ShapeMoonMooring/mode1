@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "golfgti:block/toilet"
+    },
+    "facing=east": {
+      "model": "golfgti:block/toilet",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "golfgti:block/toilet",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "golfgti:block/toilet",
+      "y": 270
+    }
+  }
+}

@@ -1,0 +1,20 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "misc",
+ "pattern": [
+  "NN",
+  "C "
+ ],
+ "key": {
+  "N": {
+   "item": "minecraft:iron_nugget"
+  },
+  "C": {
+   "item": "minecraft:chain"
+  }
+ },
+ "result": {
+  "id": "golfgti:clamps",
+  "count": 2
+ }
+}

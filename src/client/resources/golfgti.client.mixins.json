@@ -1,0 +1,29 @@
+{
+  "required": true,
+  "package": "dev.golfgti.client.mixin",
+  "compatibilityLevel": "JAVA_21",
+  "client": ["ArmorFeatureRendererMixin",
+    "BipedEntityModelMixin",
+    "BipedUseMixin",
+    "CameraMixin",
+    "EntityLookMixin",
+    "EntityRenderDispatcherMixin",
+    "GameRendererMixin",
+    "HeadFeatureRendererMixin",
+    "HeldItemRendererMixin",
+    "HeldUseMixin",
+    "LivingEntityRendererMixin",
+    "ModelPartAccessor",
+    "OwnFigureMixin",
+    "ParticleManagerAccessor",
+    "PlayerEntityRendererMixin",
+    "QuadrupedEntityModelAccessor",
+    "ScopeFovMixin",
+    "SoundSystemMixin",
+    "SourceAccessor",
+    "VillagerHeartsMixin",
+    "WorldRendererMixin"],
+  "injectors": {
+    "defaultRequire": 1
+  }
+}

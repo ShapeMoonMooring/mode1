@@ -1,0 +1,3 @@
+# Verified with Python 3.12.3. Other versions of Pillow change some pixels, so keep these pinned.
+numpy==2.5.5
+pillow==13.0.0

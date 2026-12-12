@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "golfgti:block/gloryhole"
+    },
+    "facing=east": {
+      "model": "golfgti:block/gloryhole",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "golfgti:block/gloryhole",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "golfgti:block/gloryhole",
+      "y": 270
+    }
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "variants": {
+    "tyres=1": {
+      "model": "golfgti:block/tyre_stack_1"
+    },
+    "tyres=2": {
+      "model": "golfgti:block/tyre_stack_2"
+    },
+    "tyres=3": {
+      "model": "golfgti:block/tyre_stack_3"
+    }
+  }
+}

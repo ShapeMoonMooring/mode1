@@ -1,0 +1,39 @@
+tellraw @a {"text":"The city is built. You are in the car park by the roundabout: take any car. The Ring round the city times your laps.","color":"gold"}
+forceload remove ~-288 ~-288 ~-193 ~-193
+forceload remove ~-288 ~-192 ~-193 ~-97
+forceload remove ~-288 ~-96 ~-193 ~-1
+forceload remove ~-288 ~ ~-193 ~95
+forceload remove ~-288 ~96 ~-193 ~191
+forceload remove ~-288 ~192 ~-193 ~287
+forceload remove ~-192 ~-288 ~-97 ~-193
+forceload remove ~-192 ~-192 ~-97 ~-97
+forceload remove ~-192 ~-96 ~-97 ~-1
+forceload remove ~-192 ~ ~-97 ~95
+forceload remove ~-192 ~96 ~-97 ~191
+forceload remove ~-192 ~192 ~-97 ~287
+forceload remove ~-96 ~-288 ~-1 ~-193
+forceload remove ~-96 ~-192 ~-1 ~-97
+forceload remove ~-96 ~-96 ~-1 ~-1
+forceload remove ~-96 ~ ~-1 ~95
+forceload remove ~-96 ~96 ~-1 ~191
+forceload remove ~-96 ~192 ~-1 ~287
+forceload remove ~ ~-288 ~95 ~-193
+forceload remove ~ ~-192 ~95 ~-97
+forceload remove ~ ~-96 ~95 ~-1
+forceload remove ~ ~ ~95 ~95
+forceload remove ~ ~96 ~95 ~191
+forceload remove ~ ~192 ~95 ~287
+forceload remove ~96 ~-288 ~191 ~-193
+forceload remove ~96 ~-192 ~191 ~-97
+forceload remove ~96 ~-96 ~191 ~-1
+forceload remove ~96 ~ ~191 ~95
+forceload remove ~96 ~96 ~191 ~191
+forceload remove ~96 ~192 ~191 ~287
+forceload remove ~192 ~-288 ~287 ~-193
+forceload remove ~192 ~-192 ~287 ~-97
+forceload remove ~192 ~-96 ~287 ~-1
+forceload remove ~192 ~ ~287 ~95
+forceload remove ~192 ~96 ~287 ~191
+forceload remove ~192 ~192 ~287 ~287
+tp @a[distance=..48] ~126 ~ ~-80 0 0
+kill @s

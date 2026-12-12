@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "golfgti:block/oil_drum"
+    },
+    "facing=east": {
+      "model": "golfgti:block/oil_drum",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "golfgti:block/oil_drum",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "golfgti:block/oil_drum",
+      "y": 270
+    }
+  }
+}

@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:block/door_bottom_right",
+  "textures": {
+    "bottom": "golfgti:block/apartment_door_bottom",
+    "top": "golfgti:block/apartment_door_top"
+  }
+}

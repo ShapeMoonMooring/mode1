@@ -1,0 +1,20 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "WG",
+    "GW"
+  ],
+  "key": {
+    "W": {
+      "item": "minecraft:white_concrete"
+    },
+    "G": {
+      "item": "minecraft:gray_concrete"
+    }
+  },
+  "result": {
+    "id": "golfgti:showroom_tile",
+    "count": 4
+  }
+}
